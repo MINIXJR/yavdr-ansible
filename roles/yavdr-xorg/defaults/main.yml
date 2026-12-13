@@ -22,3 +22,6 @@ nvidia_force_dpi: 0
 
 yavdr_frontend:
     attach_on_startup: auto  # choose one of auto, always or never
+
+# set to false to keep an existing display configuration (xorg.conf, saved EDID files) untouched
+xorg_detect: true

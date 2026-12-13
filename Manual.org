@@ -4496,6 +4496,9 @@ nvidia_force_dpi: 0
 
 yavdr_frontend:
     attach_on_startup: auto  # choose one of auto, always or never
+
+# set to false to keep an existing display configuration (xorg.conf, saved EDID files) untouched
+xorg_detect: true
 #+END_SRC
 *** tasks
 :PROPERTIES:
@@ -4509,9 +4512,12 @@ yavdr_frontend:
   tags: [install,update]
 - import_tasks: detect-xorg.yml
   tags: [xorg.detect,install]
+  when: xorg_detect | bool
 - import_tasks: intel.yml
   tags: [xorg.detect,install]
-  when: intel_detected | bool and not nvidia_detected | bool
+  when:
+    - xorg_detect | bool
+    - intel_detected | bool and not nvidia_detected | bool
 #+END_SRC
 **** setup-xorg.yml
 #+BEGIN_SRC yaml :tangle roles/yavdr-xorg/tasks/setup-xorg.yml :mkdirp yes :padline no
