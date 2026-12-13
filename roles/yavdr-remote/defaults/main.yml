@@ -1,1 +1,8 @@
 lircd0_socket: /var/run/lirc/lircd0
+
+# additional entries for /etc/rc_maps.cfg, they take precedence over the entries of the template, e.g.
+# rc_maps:
+#   - driver: mceusb
+#     table: rc-rc6-mce
+#     file: /etc/rc_keymaps/my_remote.toml
+rc_maps: []
